@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> الفيزياء الحديثه  – الصف الثالث الثانوي | AL.DELR & L.O.R.D</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    :root {
+      --bg-light: #fdfaf6;
+      --paper: #fffcf8;
+      --ink: #2c231e;
+      --primary: #1a5276;
+      --primary-light: #2e86c1;
+      --accent: #b5835a;
+      --accent-light: #d4a373;
+      --soft-border: #d4c9b8;
+      --muted: #6b5e4f;
+      --glass-bg: rgba(255, 252, 248, 0.75);
+      --dark-bg: #0d1117;
+      --dark-paper: #161b22;
+      --dark-ink: #f0e7de;
+      --sage: #58a6a6;
+      --terracotta: #c17a53;
+      --cream: #f5ebe0;
+      --electric: #00d4ff;
+      --volt: #39ff14;
+    }
+    body.dark {
+      --bg-light: #0d1117;
+      --paper: #161b22;
+      --ink: #f0e7de;
+      --soft-border: #30363d;
+      --muted: #a89880;
+      --glass-bg: rgba(22, 27, 34, 0.85);
+    }
+    body {
+      background: var(--bg-light);
+      color: var(--ink);
+      font-family: 'Cairo', sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+      overflow-x: hidden;
+      transition: background 0.3s, color 0.3s;
+    }
+    h1, h2, h3, h4 { font-family: 'Tajawal', sans-serif; }
+
+    /* ===== Brand Bar ===== */
+    .brand-bar {
+      width: 100%;
+      background: var(--dark-bg);
+      padding: 16px 20px 12px;
+      text-align: center;
+      border-bottom: 1px solid rgba(26, 82, 118, 0.4);
+    }
+    .brand-name {
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(26px, 7vw, 54px);
+      font-weight: 900;
+      letter-spacing: 8px;
+      display: inline-block;
+      background: linear-gradient(90deg, var(--primary-light), var(--sage), var(--electric), var(--volt), var(--primary-light));
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: brandShine 4s linear infinite;
+    }
+    .brand-line {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--electric), var(--primary-light), var(--sage), transparent);
+      margin-top: 10px;
+      animation: lineGlow 2.5s ease-in-out infinite alternate;
+    }
+    @keyframes brandShine {
+      0% { background-position: 0% center; }
+      100% { background-position: 300% center; }
+    }
+    @keyframes lineGlow {
+      from { opacity: 0.4; }
+      to { opacity: 1; }
+    }
+
+    /* ===== Cover ===== */
+    .cover {
+      min-height: 85vh;
+      background: linear-gradient(145deg, #0d1117 0%, #0d2137 40%, #0a1a2a 80%, #0d1117 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 60px 20px;
+    }
+    .cover-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 25% 35%, rgba(0,212,255,0.10) 0%, transparent 35%),
+        radial-gradient(circle at 75% 65%, rgba(57,255,20,0.07) 0%, transparent 40%),
+        radial-gradient(circle at 60% 15%, rgba(46,134,193,0.09) 0%, transparent 30%);
+    }
+    /* Circuit lines decoration */
+    .cover-grid::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(0,212,255,0.04) 60px),
+        repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(0,212,255,0.04) 60px);
+    }
+    .cover-badge {
+      border: 1px solid rgba(0,212,255,0.6);
+      padding: 6px 22px;
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: var(--electric);
+      margin-bottom: 30px;
+      font-weight: 600;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(4px);
+      border-radius: 40px;
+    }
+    .cover-title {
+      font-size: clamp(50px, 11vw, 100px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      text-align: center;
+    }
+    .cover-title .primary { color: #00d4ff; }
+    .cover-title .sage { color: #39ff14; }
+    .cover-title .accent { color: #e0b89a; }
+    .cover-title .small {
+      font-size: clamp(16px, 3vw, 26px);
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      display: block;
+      letter-spacing: 2px;
+      margin-top: 15px;
+    }
+    /* Rotating circuit icon */
+    .central-image-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+    }
+    .central-rotating-img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 4px solid rgba(0,212,255,0.5);
+      box-shadow: 0 0 30px rgba(0,212,255,0.3), 0 0 60px rgba(0,212,255,0.1);
+      object-fit: cover;
+      animation: rotateCenter 14s linear infinite;
+      background: var(--dark-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+    }
+    @keyframes rotateCenter {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ===== Top Bar ===== */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--soft-border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      gap: 10px;
+    }
+    .search-wrapper { display: flex; gap: 8px; flex: 2 1 260px; }
+    #searchInput {
+      flex: 1; padding: 10px 18px; border: 2px solid var(--soft-border); border-radius: 60px;
+      font-family: 'Cairo', sans-serif; font-size: 15px; background: var(--paper); color: var(--ink);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    #searchInput:focus { border-color: var(--primary-light); outline: none; box-shadow: 0 0 0 3px rgba(0,212,255,0.15); }
+    #searchBtn {
+      background: var(--primary); color: white; border: none; border-radius: 60px; padding: 0 22px;
+      font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.2s; white-space: nowrap;
+    }
+    #searchBtn:hover { background: var(--primary-light); transform: scale(0.97); }
+    .dark-toggle {
+      background: var(--primary); color: white; border: none; border-radius: 60px; padding: 8px 20px;
+      font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+      transition: 0.2s; white-space: nowrap;
+    }
+    .dark-toggle:hover { background: var(--primary-light); transform: scale(0.97); }
+    .search-results-wrapper { position: relative; flex: 3; }
+    .search-results {
+      max-height: 250px; overflow-y: auto; background: var(--paper); border-radius: 24px; margin-top: 8px;
+      padding: 8px; box-shadow: 0 15px 30px -10px rgba(0,0,0,0.2); list-style: none; display: none;
+      position: absolute; width: 100%; z-index: 60; border: 1px solid var(--soft-border);
+    }
+    .search-results li { padding: 10px 16px; border-radius: 40px; cursor: pointer; transition: 0.15s; }
+    .search-results li:hover { background: var(--primary-light); color: white; }
+
+    /* ===== Progress Bar ===== */
+    .progress-container { width: 100%; height: 4px; background: var(--soft-border); }
+    .progress-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-light), var(--electric), var(--volt));
+      width: 0%;
+      transition: width 0.1s;
+    }
+
+    /* ===== TOC ===== */
+    .toc-wrap { background: var(--dark-bg); padding: 30px 20px; }
+    .toc-title { color: var(--electric); font-weight: 700; letter-spacing: 4px; margin-bottom: 20px; font-size: 18px; text-align: center; }
+    .cards-gallery { display: flex; flex-wrap: wrap; gap: 15px 20px; list-style: none; max-width: 1100px; margin: 0 auto; justify-content: center; }
+    .cards-gallery a {
+      color: #c8d6e5; text-decoration: none; font-size: 15px; font-weight: 600; padding: 10px 20px;
+      border-radius: 60px; background: rgba(255,255,255,0.04); border: 1.5px solid transparent;
+      display: inline-flex; align-items: center; gap: 10px; backdrop-filter: blur(4px);
+      position: relative; overflow: hidden; transition: 0.3s;
+    }
+    .cards-gallery a::before {
+      content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+      background: linear-gradient(45deg, var(--primary-light), var(--electric), var(--sage), var(--volt), var(--primary-light));
+      background-size: 300% 300%; border-radius: 60px; z-index: -1; opacity: 0; transition: opacity 0.3s;
+      animation: neonMove 3s linear infinite;
+    }
+    .cards-gallery a:hover::before { opacity: 1; }
+    .cards-gallery a:hover { color: white; transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 20px -5px rgba(0,212,255,0.25); }
+    @keyframes neonMove {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 100% 100%; }
+      100% { background-position: 0% 0%; }
+    }
+
+    /* ===== Custom Header ===== */
+    .custom-header {
+      background-color: var(--dark-bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 20px;
+      box-sizing: border-box;
+      border-bottom: 1px solid rgba(0,212,255,0.15);
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animated-text {
+      background: linear-gradient(to right, var(--electric), var(--primary-light), var(--sage), var(--volt), var(--electric));
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: bold;
+      display: inline-block;
+      animation: flow-colors 4s linear infinite;
+      font-size: 13px;
+    }
+    @keyframes flow-colors {
+      0% { background-position: 0% center; }
+      100% { background-position: 300% center; }
+    }
+
+    /* ===== Container & Chapters ===== */
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+    .chapter { padding: 70px 0 40px; border-bottom: 1px solid var(--soft-border); }
+    .chapter-header { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
+    .chapter-icon {
+      font-size: 42px; background: var(--glass-bg); width: 78px; height: 78px; border-radius: 28px;
+      display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px);
+      border: 1px solid var(--soft-border); transition: all 0.4s; animation: softPulse 3s infinite;
+      position: relative; flex-shrink: 0;
+    }
+    .chapter-icon::before {
+      content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px;
+      background: linear-gradient(45deg, var(--primary-light), var(--electric), var(--sage));
+      background-size: 200% 200%; border-radius: 31px; z-index: -1; opacity: 0; transition: opacity 0.3s;
+      animation: neonMove 3s linear infinite;
+    }
+    .chapter-icon:hover::before { opacity: 1; }
+    .chapter-icon:hover { transform: rotate(8deg) scale(1.1); border-color: transparent; }
+    @keyframes softPulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(0,212,255,0.2); }
+      50% { box-shadow: 0 0 0 12px rgba(0,212,255,0); }
+    }
+    .chapter-title { font-size: clamp(22px, 4vw, 36px); font-weight: 800; }
+
+    /* ===== Cards ===== */
+    .bio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 30px 0; }
+    .bio-card {
+      background: var(--paper); color: var(--ink); border-radius: 28px; padding: 22px;
+      border: 1px solid var(--soft-border); backdrop-filter: blur(8px); position: relative;
+      transition: transform 0.3s, box-shadow 0.3s; overflow: hidden;
+    }
+    .bio-card:hover { transform: translateY(-6px); box-shadow: 0 20px 30px -10px rgba(0,212,255,0.15); }
+    .bio-card::before {
+      content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px;
+      background: linear-gradient(45deg, var(--primary-light), var(--electric), var(--sage), var(--primary-light));
+      background-size: 300% 300%; border-radius: 31px; z-index: -1; opacity: 0; transition: opacity 0.4s;
+      animation: neonMove 3s linear infinite;
+    }
+    .bio-card:hover::before { opacity: 1; }
+    .bio-card h4 { margin-bottom: 10px; color: var(--primary-light); font-size: 16px; }
+    .bio-card ul { padding-right: 18px; }
+    .bio-card li { margin-bottom: 5px; font-size: 15px; }
+    .bio-card p { font-size: 15px; line-height: 1.75; }
+
+    /* ===== Pullquote ===== */
+    .pullquote {
+      border-right: 8px solid var(--primary-light); padding: 18px 28px; margin: 35px 0;
+      background: rgba(26,82,118,0.07); border-radius: 0 50px 50px 0;
+      font-weight: 600; font-size: 17px;
+    }
+
+    /* ===== Tables ===== */
+    .table-bio { width: 100%; border-collapse: collapse; margin: 25px 0; background: var(--paper); border-radius: 20px; overflow: hidden; }
+    .table-bio th { background: var(--primary); color: white; padding: 14px 16px; text-align: right; font-size: 15px; }
+    .table-bio td { padding: 12px 16px; border-bottom: 1px solid var(--soft-border); font-size: 14px; }
+    .table-bio tr:last-child td { border-bottom: none; }
+    .table-bio tr:hover td { background: rgba(0,212,255,0.04); }
+
+    /* ===== Formula Box ===== */
+    .formula-box {
+      background: linear-gradient(135deg, #0d1117, #0d2137);
+      color: #00d4ff;
+      padding: 20px 28px;
+      border-radius: 20px;
+      margin: 18px 0;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      font-family: 'Amiri', serif;
+      letter-spacing: 1px;
+      border: 1px solid rgba(0,212,255,0.3);
+      box-shadow: 0 0 25px rgba(0,212,255,0.08), inset 0 0 20px rgba(0,212,255,0.03);
+    }
+    .formula-box .formula-label {
+      font-size: 13px;
+      color: rgba(0,212,255,0.6);
+      margin-bottom: 8px;
+      letter-spacing: 3px;
+    }
+
+    /* ===== Zotona Box ===== */
+    .ztona-box {
+      background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(57,255,20,0.04));
+      padding: 22px 28px; border-radius: 36px; margin: 30px 0;
+      border-right: 6px solid var(--electric); position: relative;
+      line-height: 2.1; font-size: 15px;
+    }
+    .ztona-box::before {
+      content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px;
+      background: linear-gradient(45deg, var(--primary-light), var(--electric), var(--sage));
+      background-size: 200% 200%; border-radius: 39px; z-index: -1; opacity: 0.4;
+      animation: neonMove 3s linear infinite;
+    }
+
+    /* ===== Quiz ===== */
+    .quiz-section {
+      background: var(--paper); border-radius: 36px; padding: 26px 28px; margin: 40px 0;
+      border: 1px solid var(--soft-border); box-shadow: 0 10px 20px -8px rgba(0,0,0,0.06);
+    }
+    .quiz-section h3 { margin-bottom: 15px; }
+    .quiz-question { font-weight: 700; margin: 20px 0 10px; font-size: 16px; }
+    .quiz-options label {
+      display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+      background: var(--bg-light); border-radius: 60px; margin-bottom: 8px;
+      cursor: pointer; transition: 0.2s; border: 1px solid var(--soft-border); font-size: 15px;
+    }
+    .quiz-options label:hover { background: var(--primary-light); color: white; transform: translateX(-6px); border-color: transparent; }
+    .quiz-feedback { margin-top: 15px; font-weight: 700; color: var(--primary-light); font-size: 17px; }
+
+    /* ===== Info Highlight ===== */
+    .info-box {
+      background: rgba(26,82,118,0.06); border-radius: 20px; padding: 18px 24px;
+      border: 1px solid rgba(0,212,255,0.2); margin: 18px 0;
+    }
+    .info-box h5 { color: var(--electric); margin-bottom: 8px; font-size: 15px; }
+
+    /* ===== Tag Badges ===== */
+    .tag { display: inline-block; padding: 3px 14px; border-radius: 30px; font-size: 13px; font-weight: 700; margin: 3px; }
+    .tag-blue { background: rgba(0,212,255,0.12); color: var(--electric); border: 1px solid rgba(0,212,255,0.3); }
+    .tag-green { background: rgba(57,255,20,0.10); color: #39ff14; border: 1px solid rgba(57,255,20,0.2); }
+    .tag-orange { background: rgba(193,122,83,0.12); color: var(--terracotta); border: 1px solid rgba(193,122,83,0.3); }
+
+    /* ===== Section Divider ===== */
+    .sec-divider { display: flex; align-items: center; gap: 15px; margin: 35px 0; }
+    .sec-divider::before, .sec-divider::after { content: ''; flex: 1; height: 1px; background: var(--soft-border); }
+    .sec-divider span { color: var(--electric); font-size: 13px; letter-spacing: 3px; font-weight: 700; }
+
+    /* ===== Footer ===== */
+    .footer-main { background: #080d12; border-top: 3px solid var(--electric); padding: 48px 24px 28px; margin-top: 40px; }
+    .footer-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+    .footer-brand-name {
+      font-family: 'Cairo', sans-serif; font-size: 38px; font-weight: 900; letter-spacing: 6px;
+      background: linear-gradient(90deg, #00d4ff, #39ff14, #58a6a6, #00d4ff);
+      background-size: 300% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: brandShine 4s linear infinite; display: inline-block;
+    }
+    .footer-tagline { color: #8899aa; margin-bottom: 20px; font-size: 15px; }
+    .footer-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--electric), transparent); margin: 28px 0; }
+    .footer-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+    .footer-btn {
+      background: #0d1a26; color: white; padding: 12px 24px; border-radius: 60px; text-decoration: none;
+      font-weight: 700; display: inline-flex; align-items: center; gap: 10px; transition: 0.3s;
+      border: 1px solid rgba(0,212,255,0.2); font-size: 14px;
+    }
+    .footer-btn:hover { background: var(--primary); transform: translateY(-4px) scale(1.02); border-color: var(--electric); }
+    .footer-copy { color: #8899aa; margin-top: 30px; font-size: 14px; line-height: 2; }
+    .footer-luck { color: #39ff14; font-weight: 700; margin-top: 12px; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 640px) {
+      .bio-grid { grid-template-columns: 1fr; }
+      .chapter-title { font-size: 22px; }
+      .cover-title { font-size: clamp(36px, 10vw, 60px); }
+      .quiz-section { padding: 18px 15px; }
+      .ztona-box { padding: 16px 18px; }
+      .top-bar { padding: 10px 14px; }
+      .dark-toggle { padding: 8px 14px; font-size: 13px; }
+      .table-bio { font-size: 13px; }
+      .table-bio th, .table-bio td { padding: 10px 10px; }
+      .formula-box { font-size: 16px; padding: 16px 18px; }
+      .custom-header { flex-direction: column; gap: 15px; text-align: center; }
+      .rotating-img { width: 65px; height: 65px; font-size: 30px; }
+    }
+    @media (max-width: 480px) {
+      .chapter-header { flex-direction: column; align-items: flex-start; }
+      .chapter-icon { width: 58px; height: 58px; font-size: 30px; }
+      .cover-badge { font-size: 11px; letter-spacing: 1px; }
+    }
+    /* الحاوية الأساسية */
+.custom-header {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 150px;
+  background-color: #0a111a;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* الأقسام الجانبية (يمين ويسار) */
+.side-item {
+  position: absolute; /* لإجبارهم على البقاء في الأطراف */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 150px;
+}
+
+.left-side {
+  left: 20px; /* أقصى اليسار */
+}
+
+.right-side {
+  right: 20px; /* أقصى اليمين */
+}
+
+
+.icon-circle {
+  /* ... أي كود قديم عندك هنا ... */
+  width: 95px;
+  height: 95px;
+  border: 2px solid #00d4ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  /* السطر اللي بيفعل الحركة */
+  animation: rotate-center 3s linear infinite; 
+}
+
+/* تعريف الحركة - ضعه في نهاية الملف */
+@keyframes rotate-center {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+ 
+/* النصوص الصغيرة */
+.sub-text {
+  color: #FAFF00;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* القسم الأوسط */
+.center-item {
+  text-align: center;
+  z-index: 1;
+}
+
+.main-title {
+  color: #2ecc71;
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.ampersand {
+  color: #00FFD9;
+  font-size: 18px;
+  margin: 1px 0;
+}
+
+/* لتنسيق الموبايل (إذا كانت الشاشة ضيقة جداً) */
+@media (max-width: 500px) {
+  .custom-header {
+    flex-direction: column;
+    min-height: auto;
+  }
+  .side-item {
+    position: static;
+    margin-bottom: 20px;
+  }
+}
+  </style>
+</head>
+<body>
+  
+<div class="custom-header">
+  <div class="side-item left-side">
+    <img src="https://files.catbox.moe/vhspzu.jpg" target="_block" class="icon-circle" title="『 Ḷ.Ö.Ṛ.Ḋ 』"></a>
+    <span class="sub-text">𝑰 𝒂𝒎『 Ḷ.Ö.Ṛ.Ḋ 』</span>
+  </div>
+
+  <div class="center-item">
+    <div class="main-title">『 ÄḶ.ḊЁḶṚ 』</div>
+    <div class="ampersand">&</div>
+    <div class="main-title">『 Ḷ.Ö.Ṛ.Ḋ 』</div>
+  </div>
+  
+  <div class="side-item right-side">
+    <img src="https://files.catbox.moe/ishu2f.jpg"  class="icon-circle" title="『 ÄḶ.ḊЁḶṚ 』"></img>
+    <span class="sub-text">𝑰 𝒂𝒎 『 ÄḶ.ḊЁḶṚ 』</span>
+  </div>
+</div>
+
+<!-- ===== Cover ===== -->
+
+
+<div class="cover">
+  <div class="cover-grid"></div>
+  <div class="central-image-container">
+    <div class="central-rotating-img">🦾</div>
+  </div>
+  <div class="cover-badge">⚡ إلكترونيات · الصف الثالث الثانوي · الفصل الدراسي 2026</div>
+  <h1 class="cover-title">
+    <span class="primary">آلَفُيَزٍيَآء آلَحًدٍيَثًهّ </span>
+    <hr style="border-color: rgba(0,212,255,0.2); margin: 12px 0;">
+    <span class="sage">Modern physics </span>
+    <span class="small">
+      أشباه الموصلات · الديود · الترانزستور · البوابات المنطقية · LASER
+    </span>
+  </h1>
+</div>
+
+<!-- ===== Top Bar ===== -->
+<div class="top-bar">
+  <div style="display: flex; flex:1; align-items: center; gap: 10px; flex-wrap: wrap;">
+    <div class="search-results-wrapper">
+      <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="ابحث... (ديود، ترانزستور، LASER، بوابات منطقية...)" />
+        <button id="searchBtn">🔍 بحث</button>
+      </div>
+      <ul class="search-results" id="searchResults"></ul>
+    </div>
+    <button class="dark-toggle" id="darkModeToggle">🌙 وضع ليلي</button>
+  </div>
+</div>
+
+<!-- ===== Progress Bar ===== -->
+<div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+<!-- ===== TOC ===== -->
+<div class="toc-wrap">
+  <div class="container">
+    <div class="toc-title">⚡ فهرس أبواب الإلكترونيات</div>
+    <ul class="cards-gallery">
+      <li><a href="#ch1" style="border-left: 5px solid #00d4ff;">💎 أشباه الموصلات (Semiconductors)</a></li>
+      <li><a href="#ch2" style="border-left: 5px solid #39ff14;">🔋 الديود (Diode)</a></li>
+      <li><a href="#ch3" style="border-left: 5px solid #58a6a6;">📡 الترانزستور (Transistor)</a></li>
+      <li><a href="#ch4" style="border-left: 5px solid #e0b89a;">🌐 البوابات المنطقية (Logic Gates)</a></li>
+      <li><a href="#ch5" style="border-left: 5px solid #c17a53;">💡 الليزر (LASER)</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="container">
+
+<!-- ══════════════════════════════════════════════════════
+     الفصل الأول: أشباه الموصلات
+═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch1">
+  <div class="chapter-header">
+    <div class="chapter-icon">💎</div>
+    <h2 class="chapter-title" style="color: #00d4ff;">الفصل الأول · أشباه الموصلات (Semiconductors)</h2>
+  </div>
+
+  <div class="pullquote">
+    💎 أشباه الموصلات هي مواد توصيليتها الكهربية بين الموصلات العازلات، وهي أساس صناعة الإلكترونيات الحديثة. أهم مثالين: <strong>السيليكون (Si)</strong> والجرمانيوم (Ge). تزداد موصليتها بزيادة درجة الحرارة.
+  </div>
+
+  <h3>📌 أولاً: التركيب والخواص</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>⚛️ التركيب البلوري</h4>
+      <p>ذرات أشباه الموصلات لها <strong>4 إلكترونات</strong> في المدار الخارجي (مجموعة IVA). ترتبط الذرات بروابط تساهمية مزدوجة. في درجة الصفر المطلق، لا توجد إلكترونات حرة وتعمل كعازل. بزيادة الحرارة، تنكسر روابط وتظهر إلكترونات حرة وثقوب.</p>
+    </div>
+    <div class="bio-card">
+      <h4>🌡️ تأثير درجة الحرارة</h4>
+      <p>بزيادة درجة الحرارة تزداد الموصلية → يقل المقاومة. هذا عكس الموصلات المعدنية تماماً. لذلك فمعامل درجة الحرارة لأشباه الموصلات <strong>سالب</strong>.</p>
+    </div>
+  </div>
+
+  <h3>📌 ثانياً: أنواع أشباه الموصلات</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🔵 شبه موصل نقي (Intrinsic)</h4>
+      <ul>
+        <li>مادة نقية 100% بدون شوائب</li>
+        <li>عدد الإلكترونات = عدد الثقوب دائماً</li>
+        <li>موصليتها منخفضة في الظروف العادية</li>
+        <li>مثال: سيليكون نقي، جرمانيوم نقي</li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>🔴 شبه موصل مشاب (Extrinsic)</h4>
+      <ul>
+        <li>يُضاف إليه شوائب (Doping) لتحسين الموصلية</li>
+        <li>ينقسم إلى: <strong>نوع N</strong> و<strong>نوع P</strong></li>
+        <li>الموصلية أعلى بكثير من النوع النقي</li>
+        <li>هو أساس صناعة الديودات والترانزستورات</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-divider"><span>▸ أنواع الإشابة ◂</span></div>
+
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🟦 شبه موصل نوع N</h4>
+      <ul>
+        <li>يُضاف إليه ذرة من <strong>المجموعة الخامسة</strong> (مثل الفوسفور أو الزرنيخ)</li>
+        <li>لهذه الذرة <strong>5 إلكترونات خارجية</strong> → 4 تكوّن روابط + 1 حر</li>
+        <li><strong>حاملات الأغلبية:</strong> إلكترونات (سالبة)</li>
+        <li><strong>حاملات الأقلية:</strong> ثقوب</li>
+        <li>الذرة المضافة تسمى <strong>ذرة مانحة (Donor)</strong></li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>🟥 شبه موصل نوع P</h4>
+      <ul>
+        <li>يُضاف إليه ذرة من <strong>المجموعة الثالثة</strong> (مثل البورون أو الإنديوم)</li>
+        <li>لهذه الذرة <strong>3 إلكترونات خارجية</strong> → تكوّن 3 روابط فقط + ثقب</li>
+        <li><strong>حاملات الأغلبية:</strong> ثقوب (موجبة)</li>
+        <li><strong>حاملات الأقلية:</strong> إلكترونات</li>
+        <li>الذرة المضافة تسمى <strong>ذرة قابلة (Acceptor)</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pullquote" style="border-color: #39ff14;">
+    🔑 <strong>قاعدة ذهبية:</strong> في النوع N حاملات الأغلبية إلكترونات (N = Negative). في النوع P حاملات الأغلبية ثقوب (P = Positive). الجسم ككل محايد كهربياً في الحالتين!
+  </div>
+
+  <table class="table-bio">
+    <thead><tr><th>الخاصية</th><th>نوع N</th><th>نوع P</th></tr></thead>
+    <tbody>
+      <tr><td>الإشابة من</td><td>المجموعة V (فوسفور/زرنيخ)</td><td>المجموعة III (بورون/إنديوم)</td></tr>
+      <tr><td>حاملات الأغلبية</td><td>إلكترونات (حرة)</td><td>ثقوب</td></tr>
+      <tr><td>حاملات الأقلية</td><td>ثقوب</td><td>إلكترونات</td></tr>
+      <tr><td>اسم ذرة الشائبة</td><td>مانحة (Donor)</td><td>قابلة (Acceptor)</td></tr>
+      <tr><td>الشحنة الظاهرة</td><td>محايد</td><td>محايد</td></tr>
+    </tbody>
+  </table>
+
+  <div class="ztona-box">
+    <strong>💎 زتونة أشباه الموصلات (حفظ سريع):</strong><br>
+    • أشباه الموصلات: مواد توصيليتها بين الموصل والعازل.<br>
+    • أهم مثالين: السيليكون (Si) والجرمانيوم (Ge) – كلاهما مجموعة IVA.<br>
+    • بزيادة الحرارة: تزداد الموصلية (معامل حرارة سالب).<br>
+    • النقي: إلكترونات = ثقوب. المشاب: إلكترونات ≠ ثقوب.<br>
+    • نوع N: شائبة من المجموعة V → حاملات الأغلبية إلكترونات.<br>
+    • نوع P: شائبة من المجموعة III → حاملات الأغلبية ثقوب.<br>
+    • الجسمان محايدان كهربياً رغم الإشابة.
+  </div>
+
+  <div class="quiz-section">
+    <h3>📋 اختبر نفسك – أشباه الموصلات</h3>
+    <div id="quizCh1"></div>
+    <button class="dark-toggle" id="checkCh1" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+    <div id="quizCh1Feedback" class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     الفصل الثاني: الديود (Diode)
+═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch2">
+  <div class="chapter-header">
+    <div class="chapter-icon">🔋</div>
+    <h2 class="chapter-title" style="color: #39ff14;">الفصل الثاني · الديود (Diode)</h2>
+  </div>
+
+  <div class="pullquote">
+    🔋 الديود هو وصلة P-N، أي اتصال طبقة نوع P بطبقة نوع N. يسمح بمرور التيار في اتجاه واحد فقط، ويُستخدم في تقويم التيار المتردد. في منطقة الوصل تتشكل <strong>طبقة الحاجز (Depletion Layer)</strong> وجهد الحاجز.
+  </div>
+
+  <h3>📌 أولاً: طبقة الحاجز وجهد الانتشار</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🚧 طبقة الاستنزاف (Depletion Layer)</h4>
+      <p>عند تكوين الوصلة P-N، تنتشر الإلكترونات من N إلى P والثقوب من P إلى N في منطقة التلامس. تتحد معاً وتختفي الحاملات في هذه المنطقة → تكوّن <strong>طبقة مستنزفة خالية</strong> من الحاملات. تحمل طرف N شحنة موجبة وطرف P شحنة سالبة.</p>
+    </div>
+    <div class="bio-card">
+      <h4>⚡ جهد الانتشار (Contact Potential)</h4>
+      <p>تُولّد طبقة الاستنزاف حقلاً كهربياً داخلياً يعارض الانتشار. هذا الجهد يسمى <strong>جهد الانتشار</strong> وقيمته تقريباً:<br>
+      • السيليكون: <strong>~0.7 V</strong><br>
+      • الجرمانيوم: <strong>~0.3 V</strong><br>
+      يجب تجاوز هذا الجهد لتوصيل الديود.</p>
+    </div>
+  </div>
+
+  <h3>📌 ثانياً: التحيز الأمامي والعكسي</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>✅ التحيز الأمامي (Forward Bias)</h4>
+      <ul>
+        <li>توصيل القطب الموجب للبطارية بطرف <strong>P</strong> والسالب بطرف <strong>N</strong></li>
+        <li>تضيق طبقة الاستنزاف وتختفي</li>
+        <li>يسري تيار كبير عبر الوصلة</li>
+        <li>يعمل الديود كـ <strong>موصل</strong></li>
+        <li>الفولتية اللازمة: > 0.7V للسيليكون</li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>❌ التحيز العكسي (Reverse Bias)</h4>
+      <ul>
+        <li>توصيل القطب الموجب للبطارية بطرف <strong>N</strong> والسالب بطرف <strong>P</strong></li>
+        <li>تتسع طبقة الاستنزاف أكثر</li>
+        <li>يسري تيار عكسي صغير جداً (تيار تسريب)</li>
+        <li>يعمل الديود كـ <strong>عازل</strong> (تقريباً)</li>
+        <li>عند جهد انهيار (Breakdown): يسري تيار كبير</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>📌 ثالثاً: تقويم التيار (Rectification)</h3>
+
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>〰️ المقوم نصف الموجة</h4>
+      <ul>
+        <li>يستخدم <strong>ديود واحد</strong></li>
+        <li>يمرر نصف الدورة الموجبة فقط</li>
+        <li>التيار المستمر الناتج ناعم جداً (متذبذب)</li>
+        <li>الكفاءة: <strong>40.6%</strong></li>
+        <li>يُستخدم في تطبيقات بسيطة</li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>〰〰️ مقوم الموجة الكاملة</h4>
+      <ul>
+        <li>يستخدم <strong>4 ديودات</strong> (جسر Graetz) أو 2 مع محول له نقطة وسطى</li>
+        <li>يمرر النصفين الموجب والسالب</li>
+        <li>التيار الناتج أكثر نعومة</li>
+        <li>الكفاءة: <strong>81.2%</strong></li>
+        <li>يُستخدم في مصادر الطاقة</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>📌 رابعاً: ديود الزينر (Zener Diode)</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>⚡ ما هو ديود الزينر؟</h4>
+      <p>ديود مصمم للعمل في منطقة <strong>الانهيار العكسي (Breakdown)</strong>. عند جهد معين يسمى <strong>جهد الزينر (Vz)</strong>، يبدأ بتمرير تيار كبير في الاتجاه العكسي مع ثبات الجهد عليه تقريباً.</p>
+    </div>
+    <div class="bio-card">
+      <h4>🛡️ استخدامات الزينر</h4>
+      <ul>
+        <li>تثبيت الجهد (Voltage Regulator)</li>
+        <li>حماية الدوائر من التغيرات المفاجئة في الجهد</li>
+        <li>قياس الجهد المرجعي في الدوائر الإلكترونية</li>
+        <li>يُوصَّل دائماً في <strong>التحيز العكسي</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="formula-box">
+    <div class="formula-label">معادلة جهد المقوم نصف الموجة</div>
+    V<sub>dc</sub> = V<sub>m</sub> / π ≈ 0.318 × V<sub>m</sub>
+  </div>
+  <div class="formula-box">
+    <div class="formula-label">معادلة جهد مقوم الموجة الكاملة</div>
+    V<sub>dc</sub> = 2V<sub>m</sub> / π ≈ 0.636 × V<sub>m</sub>
+  </div>
+
+  <div class="ztona-box">
+    <strong>🔋 زتونة الديود (حفظ سريع):</strong><br>
+    • الديود = وصلة P-N. يسمح بالتيار في اتجاه واحد فقط.<br>
+    • طبقة الاستنزاف: منطقة خالية من الحاملات عند الوصل.<br>
+    • جهد الانتشار: Si = 0.7V, Ge = 0.3V.<br>
+    • التحيز الأمامي: P+ N- → يوصل (يضيق الطبقة).<br>
+    • التحيز العكسي: P- N+ → لا يوصل (تتسع الطبقة).<br>
+    • مقوم نصف الموجة: ديود واحد، كفاءة 40.6%، Vdc = 0.318Vm.<br>
+    • مقوم موجة كاملة: 4 ديودات، كفاءة 81.2%، Vdc = 0.636Vm.<br>
+    • ديود الزينر: يعمل في الانهيار العكسي → لتثبيت الجهد.
+  </div>
+
+  <div class="quiz-section">
+    <h3>📋 اختبر نفسك – الديود</h3>
+    <div id="quizCh2"></div>
+    <button class="dark-toggle" id="checkCh2" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+    <div id="quizCh2Feedback" class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     الفصل الثالث: الترانزستور (Transistor)
+═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch3">
+  <div class="chapter-header">
+    <div class="chapter-icon">📡</div>
+    <h2 class="chapter-title" style="color: #58a6a6;">الفصل الثالث · الترانزستور (Transistor)</h2>
+  </div>
+
+  <div class="pullquote">
+    📡 الترانزستور هو عنصر إلكتروني من ثلاث طبقات من أشباه الموصلات. اخترعه <strong>شوكلي وباردين وبراتين</strong> عام <strong>1948</strong> في مختبرات بيل. يُستخدم للتضخيم والتقطيع.
+  </div>
+
+  <h3>📌 أولاً: أنواع الترانزستور وتركيبه</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🔴🔵🔴 نوع PNP</h4>
+      <ul>
+        <li>طبقة N رقيقة بين طبقتي P</li>
+        <li>حاملات الأغلبية: <strong>ثقوب</strong></li>
+        <li>تيار القاعدة: إلكترونات تتدفق للخارج</li>
+        <li>اتجاه التيار التقليدي: من الباعث للقاعدة</li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>🔵🔴🔵 نوع NPN</h4>
+      <ul>
+        <li>طبقة P رقيقة بين طبقتي N</li>
+        <li>حاملات الأغلبية: <strong>إلكترونات</strong></li>
+        <li>تيار القاعدة: إلكترونات تتدفق للداخل</li>
+        <li>اتجاه التيار التقليدي: من القاعدة للباعث</li>
+        <li>أكثر شيوعاً وأسرع استجابة</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>📌 ثانياً: أطراف الترانزستور</h3>
+  <table class="table-bio">
+    <thead><tr><th>الطرف</th><th>الاسم العربي</th><th>الاسم الإنجليزي</th><th>الوظيفة</th></tr></thead>
+    <tbody>
+      <tr><td>E</td><td>الباعث</td><td>Emitter</td><td>يبعث الحاملات الرئيسية، مُشاب بشدة، سطحه أكبر</td></tr>
+      <tr><td>B</td><td>القاعدة</td><td>Base</td><td>تتحكم في التيار، طبقة رقيقة جداً، إشابة خفيفة</td></tr>
+      <tr><td>C</td><td>الجامع</td><td>Collector</td><td>يجمع الحاملات، إشابة متوسطة، سطحه واسع</td></tr>
+    </tbody>
+  </table>
+
+  <h3>📌 ثالثاً: علاقات التيار</h3>
+  <div class="formula-box">
+    <div class="formula-label">قانون تيارات الترانزستور</div>
+    I<sub>E</sub> = I<sub>B</sub> + I<sub>C</sub>
+  </div>
+  <div class="formula-box">
+    <div class="formula-label">معامل التضخيم β (ألفا وبيتا)</div>
+    β = I<sub>C</sub> / I<sub>B</sub> &nbsp;&nbsp;|&nbsp;&nbsp; α = I<sub>C</sub> / I<sub>E</sub> &nbsp;&nbsp;|&nbsp;&nbsp; β = α / (1 − α)
+  </div>
+
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>📐 معامل α (ألفا)</h4>
+      <ul>
+        <li>α = I<sub>C</sub> / I<sub>E</sub></li>
+        <li>دائماً أصغر من 1 (0.95 إلى 0.99)</li>
+        <li>يُستخدم في توصيل القاعدة المشتركة</li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>📐 معامل β (بيتا)</h4>
+      <ul>
+        <li>β = I<sub>C</sub> / I<sub>B</sub></li>
+        <li>قيمته من 20 إلى 500 (كبيرة)</li>
+        <li>يُستخدم في توصيل الباعث المشترك</li>
+        <li>هو مكسب التيار في الدائرة</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>📌 رابعاً: توصيلات الترانزستور</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🔗 الباعث المشترك (CE)</h4>
+      <ul>
+        <li>الأكثر استخداماً</li>
+        <li>الدخل: بين القاعدة والباعث</li>
+        <li>الخرج: بين الجامع والباعث</li>
+        <li>مكسب التيار: <strong>β</strong> (كبير جداً)</li>
+        <li>انعكاس الطور بين الدخل والخرج (180°)</li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>🔗 القاعدة المشتركة (CB)</h4>
+      <ul>
+        <li>الدخل: بين الباعث والقاعدة</li>
+        <li>الخرج: بين الجامع والقاعدة</li>
+        <li>مكسب التيار: <strong>α</strong> (أصغر من 1)</li>
+        <li>لا يوجد انعكاس في الطور</li>
+        <li>مقاومة الدخل صغيرة والخرج كبيرة</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🔗 الجامع المشترك (CC)</h4>
+      <ul>
+        <li>يسمى أيضاً "تابع الباعث (Emitter Follower)"</li>
+        <li>مكسب الجهد ≈ 1 (تقريباً لا يضخم الجهد)</li>
+        <li>مقاومة دخل عالية جداً</li>
+        <li>مقاومة خرج منخفضة جداً</li>
+        <li>يُستخدم للمطابقة بين الدوائر</li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>📊 مقارنة التوصيلات</h4>
+      <table class="table-bio" style="margin:0; font-size:13px;">
+        <thead><tr><th>التوصيل</th><th>مكسب التيار</th><th>انعكاس الطور</th></tr></thead>
+        <tbody>
+          <tr><td>CE</td><td>β (كبير)</td><td>نعم 180°</td></tr>
+          <tr><td>CB</td><td>α (&lt;1)</td><td>لا</td></tr>
+          <tr><td>CC</td><td>≈ β+1</td><td>لا</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>📌 خامساً: مناطق عمل الترانزستور</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🟢 منطقة النشاط (Active)</h4>
+      <p>الوصلة EB: تحيز أمامي. الوصلة CB: تحيز عكسي. في هذه المنطقة يعمل الترانزستور كـ <strong>مضخم</strong>. التيار I<sub>C</sub> = β × I<sub>B</sub>.</p>
+    </div>
+    <div class="bio-card">
+      <h4>🔴 منطقة الإشباع (Saturation)</h4>
+      <p>كلتا الوصلتين في تحيز أمامي. الترانزستور <strong>موصل تماماً</strong> (كمفتاح مغلق). V<sub>CE</sub> صغير جداً ≈ 0.2V.</p>
+    </div>
+  </div>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>⚫ منطقة القطع (Cutoff)</h4>
+      <p>كلتا الوصلتين في تحيز عكسي. الترانزستور <strong>لا يوصل</strong> (كمفتاح مفتوح). يسري تيار صغير جداً فقط.</p>
+    </div>
+    <div class="bio-card">
+      <h4>🔀 الترانزستور كمفتاح</h4>
+      <p>يتنقل بين منطقة <strong>القطع</strong> (مفتاح مفتوح) و<strong>الإشباع</strong> (مفتاح مغلق). هذا هو أساس عمل الدوائر الرقمية والمنطقية والحاسبات.</p>
+    </div>
+  </div>
+
+  <div class="ztona-box">
+    <strong>📡 زتونة الترانزستور (حفظ سريع):</strong><br>
+    • اخترعه شوكلي وباردين وبراتين عام 1948 في بيل.<br>
+    • ثلاثة أطراف: E (باعث) - B (قاعدة) - C (جامع).<br>
+    • قانون التيار: I<sub>E</sub> = I<sub>B</sub> + I<sub>C</sub>.<br>
+    • β = I<sub>C</sub> / I<sub>B</sub> (كبير 20-500). α = I<sub>C</sub> / I<sub>E</sub> (&lt; 1).<br>
+    • CE: أكثر استخداماً، مكسب β، انعكاس طور 180°.<br>
+    • CB: مكسب α (&lt;1)، لا انعكاس طور.<br>
+    • CC (تابع الباعث): مكسب جهد ≈ 1، للمطابقة.<br>
+    • منطقة النشاط: مضخم. الإشباع والقطع: مفتاح.<br>
+    • NPN: حاملات الأغلبية إلكترونات، أكثر شيوعاً.
+  </div>
+
+  <div class="quiz-section">
+    <h3>📋 اختبر نفسك – الترانزستور</h3>
+    <div id="quizCh3"></div>
+    <button class="dark-toggle" id="checkCh3" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+    <div id="quizCh3Feedback" class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     الفصل الرابع: البوابات المنطقية
+═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch4">
+  <div class="chapter-header">
+    <div class="chapter-icon">🌐</div>
+    <h2 class="chapter-title" style="color: #e0b89a;">الفصل الرابع · البوابات المنطقية (Logic Gates)</h2>
+  </div>
+
+  <div class="pullquote">
+    🌐 البوابات المنطقية هي الوحدات الأساسية للدوائر الرقمية. تعمل بالنظام الثنائي (Binary): <strong>0 = منخفض (False)</strong> و<strong>1 = مرتفع (True)</strong>. تُستخدم جداول الحقيقة لوصف سلوكها.
+  </div>
+
+  <h3>📌 البوابات الأساسية</h3>
+
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🔵 بوابة AND</h4>
+      <p><strong>المبدأ:</strong> الخرج = 1 فقط إذا كانت <strong>جميع</strong> المداخل = 1.</p>
+      <p><strong>التعبير البولياني:</strong> Y = A · B (أو AB)</p>
+      <p><strong>تذكير:</strong> كالضرب – الصفر يُلغي كل شيء.</p>
+      <table class="table-bio" style="margin-top:10px; font-size:13px;">
+        <thead><tr><th>A</th><th>B</th><th>Y=A·B</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="bio-card">
+      <h4>🟢 بوابة OR</h4>
+      <p><strong>المبدأ:</strong> الخرج = 1 إذا كان <strong>أي</strong> مدخل = 1.</p>
+      <p><strong>التعبير البولياني:</strong> Y = A + B</p>
+      <p><strong>تذكير:</strong> كالجمع – الواحد يُعطي 1 مهما كان الآخر.</p>
+      <table class="table-bio" style="margin-top:10px; font-size:13px;">
+        <thead><tr><th>A</th><th>B</th><th>Y=A+B</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🔴 بوابة NOT (العاكس)</h4>
+      <p><strong>المبدأ:</strong> تعكس المدخل. مدخل واحد فقط.</p>
+      <p><strong>التعبير البولياني:</strong> Y = Ā (NOT A)</p>
+      <table class="table-bio" style="margin-top:10px; font-size:13px;">
+        <thead><tr><th>A</th><th>Y = Ā</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="bio-card">
+      <h4>🟡 بوابة XOR (حصرية OR)</h4>
+      <p><strong>المبدأ:</strong> الخرج = 1 إذا كانت المداخل <strong>مختلفة</strong>.</p>
+      <p><strong>التعبير:</strong> Y = A ⊕ B = AB̄ + ĀB</p>
+      <table class="table-bio" style="margin-top:10px; font-size:13px;">
+        <thead><tr><th>A</th><th>B</th><th>Y=A⊕B</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>⚫ بوابة NAND</h4>
+      <p><strong>المبدأ:</strong> عكس بوابة AND. الخرج = 0 فقط إذا كانت جميع المداخل = 1.</p>
+      <p><strong>التعبير:</strong> Y = <span style="text-decoration:overline;">A·B</span></p>
+      <p><strong>مميزة:</strong> بوابة NAND كافية وحدها لبناء أي دائرة منطقية (Universal Gate).</p>
+    </div>
+    <div class="bio-card">
+      <h4>⚫ بوابة NOR</h4>
+      <p><strong>المبدأ:</strong> عكس بوابة OR. الخرج = 1 فقط إذا كانت جميع المداخل = 0.</p>
+      <p><strong>التعبير:</strong> Y = <span style="text-decoration:overline;">A+B</span></p>
+      <p><strong>مميزة:</strong> بوابة NOR أيضاً كافية وحدها (Universal Gate).</p>
+    </div>
+  </div>
+
+  <h3>📌 قوانين بول الأساسية</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>📋 قوانين الهوية</h4>
+      <ul>
+        <li>A · 0 = 0</li>
+        <li>A · 1 = A</li>
+        <li>A + 0 = A</li>
+        <li>A + 1 = 1</li>
+        <li>A · A = A</li>
+        <li>A + A = A</li>
+        <li>A · Ā = 0</li>
+        <li>A + Ā = 1</li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>📋 قوانين مورجان (De Morgan)</h4>
+      <p style="margin-bottom:10px;">من أهم قوانين الجبر البولياني:</p>
+      <div class="formula-box" style="font-size:16px; margin:8px 0;">
+        <span style="text-decoration:overline;">A · B</span> = Ā + B̄
+      </div>
+      <div class="formula-box" style="font-size:16px; margin:8px 0;">
+        <span style="text-decoration:overline;">A + B</span> = Ā · B̄
+      </div>
+      <p style="font-size:14px;">تُستخدم لتبسيط الدوائر وتحويل NAND إلى NOR والعكس.</p>
+    </div>
+  </div>
+
+  <div class="ztona-box">
+    <strong>🌐 زتونة البوابات المنطقية (حفظ سريع):</strong><br>
+    • النظام الثنائي: 0 (منخفض/False) و 1 (مرتفع/True).<br>
+    • AND: الخرج=1 فقط لو كل المداخل=1. (Y = A·B)<br>
+    • OR: الخرج=1 لو أي مدخل=1. (Y = A+B)<br>
+    • NOT: تعكس المدخل. (Y = Ā)<br>
+    • XOR: الخرج=1 لو المداخل مختلفة. (Y = A⊕B)<br>
+    • NAND = NOT AND → Universal Gate.<br>
+    • NOR = NOT OR → Universal Gate.<br>
+    • قانون مورجان: NOT(A·B) = Ā+B̄ &nbsp;|&nbsp; NOT(A+B) = Ā·B̄.<br>
+    • A·Ā = 0 &nbsp;|&nbsp; A+Ā = 1 (قوانين التكامل).
+  </div>
+
+  <div class="quiz-section">
+    <h3>📋 اختبر نفسك – البوابات المنطقية</h3>
+    <div id="quizCh4"></div>
+    <button class="dark-toggle" id="checkCh4" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+    <div id="quizCh4Feedback" class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     الفصل الخامس: الليزر LASER
+═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch5">
+  <div class="chapter-header">
+    <div class="chapter-icon">💡</div>
+    <h2 class="chapter-title" style="color: #c17a53;">الفصل الخامس · الليزر (LASER)</h2>
+  </div>
+
+  <div class="pullquote">
+    💡 <strong>LASER</strong> اختصار لـ: <strong>Light Amplification by Stimulated Emission of Radiation</strong><br>
+    (تضخيم الضوء بالانبعاث المحفَّز للإشعاع). ليزر الهيليوم-نيون هو أشهر الأمثلة. اخترعه ثيودور ميمان عام 1960.
+  </div>
+
+  <h3>📌 أولاً: المبادئ الفيزيائية للليزر</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>⬆️ الانبعاث التلقائي (Spontaneous Emission)</h4>
+      <p>عندما يكون الإلكترون في مستوى طاقة أعلى (حالة مستثارة)، يعود تلقائياً للمستوى الأدنى ويُطلق فوتوناً. <strong>الفوتونات المنبعثة في اتجاهات عشوائية</strong> وغير متماسكة (Incoherent). هذا ما يحدث في المصابيح العادية.</p>
+    </div>
+    <div class="bio-card">
+      <h4>⬆️⬆️ الانبعاث المحفَّز (Stimulated Emission)</h4>
+      <p>فوتون يصطدم بذرة مستثارة → يحفزها على إطلاق فوتون آخر مماثل. الفوتون الجديد له <strong>نفس الطول الموجي، نفس الطور، نفس الاتجاه</strong> (متماسك – Coherent). هذا هو مبدأ الليزر الأساسي.</p>
+    </div>
+  </div>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🔄 انعكاس الإسكان (Population Inversion)</h4>
+      <p>في الظروف الطبيعية، عدد الإلكترونات في المستوى المنخفض أكبر. لتشغيل الليزر يجب عكس هذا الوضع: <strong>جعل عدد الإلكترونات في المستوى الأعلى أكبر</strong>. هذا يُسمى انعكاس الإسكان، ويتحقق بالضخ (Pumping).</p>
+    </div>
+    <div class="bio-card">
+      <h4>⚡ الضخ (Pumping)</h4>
+      <p>عملية تزويد الوسط الفعال بالطاقة لتحقيق انعكاس الإسكان. أنواعه:<br>
+      • <strong>ضوئي (Optical):</strong> باستخدام مصباح فلاش قوي<br>
+      • <strong>كهربائي (Electrical):</strong> بتمرير تيار كهربائي<br>
+      • <strong>كيميائي (Chemical):</strong> بتفاعل كيميائي</p>
+    </div>
+  </div>
+
+  <h3>📌 ثانياً: مكونات الليزر</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🧪 الوسط الفعال (Active Medium)</h4>
+      <ul>
+        <li>المادة التي تُضخَّم فيها الفوتونات</li>
+        <li>يمكن أن يكون غاز (مثل He-Ne) أو صلب (ياقوت) أو سائل أو شبه موصل</li>
+        <li>يحدد طول موجة الليزر</li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>🪞 الرنين البصري (Optical Resonator)</h4>
+      <ul>
+        <li>مرآتان متوازيتان: واحدة عاكسة بالكامل + أخرى شبه عاكسة</li>
+        <li>الفوتونات تتردد بين المرآتين وتضخم كل مرة</li>
+        <li>يخرج شعاع الليزر من المرآة شبه العاكسة</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>📌 ثالثاً: خصائص ضوء الليزر</h3>
+  <table class="table-bio">
+    <thead><tr><th>الخاصية</th><th>الوصف</th><th>المقارنة بالضوء العادي</th></tr></thead>
+    <tbody>
+      <tr><td>التماسك (Coherence)</td><td>الفوتونات في نفس الطور</td><td>الضوء العادي عشوائي الطور</td></tr>
+      <tr><td>أحادية اللون (Monochromaticity)</td><td>طول موجي واحد محدد جداً</td><td>الضوء العادي متعدد الأطوال الموجية</td></tr>
+      <tr><td>التوجيه (Directionality)</td><td>شعاع ضيق جداً لا يتشتت</td><td>الضوء العادي ينتشر في كل الاتجاهات</td></tr>
+      <tr><td>الشدة (Intensity)</td><td>شدة عالية جداً مركّزة</td><td>الضوء العادي ينتشر ويضعف</td></tr>
+    </tbody>
+  </table>
+
+  <h3>📌 رابعاً: تطبيقات الليزر</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🏥 الطب</h4>
+      <ul>
+        <li>جراحة العيون (تصحيح الإبصار)</li>
+        <li>قطع الأنسجة والجراحة الدقيقة</li>
+        <li>علاج الأورام (العلاج الضوئي)</li>
+        <li>طب الأسنان</li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>🏭 الصناعة والتقنية</h4>
+      <ul>
+        <li>قطع ولحام المعادن</li>
+        <li>قراءة الباركود والأقراص الضوئية (CD/DVD)</li>
+        <li>الاتصالات الضوئية (الألياف البصرية)</li>
+        <li>قياس المسافات بدقة (LIDAR)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🔬 البحث العلمي</h4>
+      <ul>
+        <li>قياس طيف العناصر بدقة</li>
+        <li>فصل النظائر المشعة</li>
+        <li>التبريد بالليزر (Laser Cooling)</li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>🛡️ العسكري والأمني</h4>
+      <ul>
+        <li>التوجيه بالليزر للصواريخ</li>
+        <li>قياس الأهداف ورصدها</li>
+        <li>أجهزة الاستشعار الأمنية</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>📌 خامساً: ليزر الهيليوم-نيون (He-Ne)</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🔴 مكوناته</h4>
+      <ul>
+        <li>أنبوبة زجاجية تحتوي على خليط غاز He:Ne بنسبة 10:1</li>
+        <li>الضخ: كهربائي (تفريغ كهربائي)</li>
+        <li>الطول الموجي المنبعث: <strong>632.8 nm (أحمر)</strong></li>
+        <li>مرآتان: داخل الأنبوبة</li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>⚙️ آلية العمل</h4>
+      <ul>
+        <li>التفريغ يُثير ذرات الهيليوم</li>
+        <li>الهيليوم ينقل طاقته لذرات النيون بالتصادم</li>
+        <li>النيون يصل لانعكاس الإسكان</li>
+        <li>الانبعاث المحفَّز يُنتج ضوء الليزر الأحمر</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="formula-box">
+    <div class="formula-label">LASER = اختصار</div>
+    Light Amplification by Stimulated Emission of Radiation
+  </div>
+
+  <div class="ztona-box">
+    <strong>💡 زتونة الليزر (حفظ سريع):</strong><br>
+    • LASER = تضخيم الضوء بالانبعاث المحفَّز للإشعاع.<br>
+    • اخترعه ثيودور ميمان عام 1960.<br>
+    • الانبعاث التلقائي: عشوائي الاتجاه والطور.<br>
+    • الانبعاث المحفَّز: متماسك، نفس الطول الموجي والطور.<br>
+    • انعكاس الإسكان: شرط أساسي → ذرات أكثر في المستوى الأعلى.<br>
+    • الضخ: ضوئي / كهربائي / كيميائي.<br>
+    • مكونات الليزر: وسط فعال + مصدر ضخ + رنين بصري (مرآتان).<br>
+    • خصائص الليزر: متماسك، أحادي اللون، موجَّه، شدة عالية.<br>
+    • He-Ne: طول موجة 632.8 nm (أحمر)، ضخ كهربائي.<br>
+    • التطبيقات: طب – صناعة – اتصالات – بحث علمي.
+  </div>
+
+  <div class="quiz-section">
+    <h3>📋 اختبر نفسك – الليزر</h3>
+    <div id="quizCh5"></div>
+    <button class="dark-toggle" id="checkCh5" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+    <div id="quizCh5Feedback" class="quiz-feedback"></div>
+  </div>
+
+  <!-- اختبار شامل -->
+  <div class="quiz-section" style="border: 2px solid var(--electric);">
+    <h3>🏆 اختبار شامل – الإلكترونيات كاملة (20 سؤال)</h3>
+    <div id="quizFinal"></div>
+    <button class="dark-toggle" id="checkFinal" style="margin-top:20px; background: var(--primary);">🏆 تحقق من النتيجة النهائية</button>
+    <div id="quizFinalFeedback" class="quiz-feedback"></div>
+  </div>
+</section>
+
+</div><!-- نهاية container -->
+
+<!-- ===== Footer ===== -->
+<footer class="footer-main">
+  <div class="footer-inner">
+    <span class="footer-brand-name">『 ÄḶ.ḊЁḶṚ 』<br>&<br>『 Ḷ.Ö.Ṛ.Ḋ 』</span>
+    <br><br>
+    <hr style="border-color: rgba(0,212,255,0.2);">
+    <br>
+    <div class="footer-tagline">شُرحً مًادّهّ آلَإِلِكْتْرُونِيَّاتِ · آلَصّفُ آلَثًآلَثً آلَثًآنِوٌيَ · 2026</div>
+    <div class="footer-divider"></div>
+    <div class="footer-buttons">
+      <a href="https://wa.me/+201557326736?text=ازيك+يا+『 ÄḶ.ḊЁḶṚ 』+كونت+عايز/ه+حاجه+عن+التطبيق" target="_blank" class="footer-btn">تٌوٌآصّلَ مًعٌ 『 ÄḶ.ḊЁḶṚ 』 وٌتٌسِآبً 📨</a>
+      <a href="https://t.me/al_delr_2" target="_blank" class="footer-btn">تٌوٌآصّلَ مًعٌ 『 ÄḶ.ḊЁḶṚ 』 تٌيَلَيَجّرآمً 📩</a>
+    </div>
+    <br>
+    <div class="footer-buttons">
+      <a href="https://wa.me/+201221143060?text=ازيك+يا+『 Ḷ.Ö.Ṛ.Ḋ 』+كونت+عايز/ه+حاجه+عن+التطبيق+او+الويب+سايد+بتاع+المواد" target="_blank" class="footer-btn">تٌوٌآصّلَ مًعٌ 『 Ḷ.Ö.Ṛ.Ḋ 』 وٌتٌسِآبً 📨</a>
+      <a href="https://t.me/hkrroy" target="_blank" class="footer-btn">تٌوٌآصّلَ مًعٌ 『 Ḷ.Ö.Ṛ.Ḋ 』 تٌيَلَيَجّرآمً 📩</a>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-copy">
+      جّمًيَعٌ آلَحًقُوٌقُ مًحًفُوٌظُهّ لَـ
+      <span style="color: #39ff14;">『 ÄḶ.ḊЁḶṚ 』 &amp; 『 Ḷ.Ö.Ṛ.Ḋ 』</span>
+      ©2026<br>
+      صّمًمً لَمًسِآعٌدٍةّ طِلَبً فُيَزِيَآءِ وٌإِلِكْتْرُونِيَّاتِ ثًآنِوٌيَ عٌآمً · بًآلَتٌوٌفُيَقُ لَلَجّمًيَعٌ
+    </div>
+    <div class="footer-luck">
+      بالتوفيق للجميع ♡<br>
+      𝑮𝒐𝒐𝒅 𝒍𝒖𝒄𝒌 𝒕𝒐 𝒆𝒗𝒆𝒓𝒚𝒐𝒏𝒆
+    </div>
+  </div>
+</footer>
+
+<!-- ===== JavaScript ===== -->
+<script>
+(function () {
+  'use strict';
+
+  // ─── Dark Mode ───
+  var darkToggle = document.getElementById('darkModeToggle');
+  darkToggle.addEventListener('click', function () {
+    document.body.classList.toggle('dark');
+    darkToggle.innerHTML = document.body.classList.contains('dark')
+      ? '☀️ وضع نهاري' : '🌙 وضع ليلي';
+  });
+
+  // ─── Progress Bar ───
+  window.addEventListener('scroll', function () {
+    var winScroll = document.documentElement.scrollTop;
+    var height = document.documentElement.scrollHeight - window.innerHeight;
+    var bar = document.getElementById('progressBar');
+    if (bar && height > 0) bar.style.width = (winScroll / height * 100) + '%';
+  });
+
+  // ─── Search ───
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var resultsDiv = document.getElementById('searchResults');
+
+  function clearHighlights() {
+    document.querySelectorAll('.search-hl').forEach(function (el) {
+      var parent = el.parentNode;
+      parent.replaceChild(document.createTextNode(el.textContent), el);
+      parent.normalize();
+    });
+  }
+
+  function performSearch() {
+    clearHighlights();
+    if (resultsDiv) { resultsDiv.innerHTML = ''; resultsDiv.style.display = 'none'; }
+    var term = searchInput.value.trim();
+    if (!term) return;
+
+    var container = document.querySelector('.container');
+    if (!container) return;
+    var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    var matches = [];
+    var regex = new RegExp('(' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+
+    nodes.forEach(function (node) {
+      var el = node.parentElement;
+      if (!el || el.tagName === 'SCRIPT' || el.classList.contains('search-hl')) return;
+      if (regex.test(node.textContent)) {
+        var span = document.createElement('span');
+        span.innerHTML = node.textContent.replace(regex,
+          '<mark class="search-hl" style="background:#00d4ff;color:#000;border-radius:4px;padding:0 2px;">$1</mark>');
+        node.parentNode.replaceChild(span, node);
+        var section = span.closest('.chapter, .bio-card, p, li');
+        if (section && matches.indexOf(section) === -1) matches.push(section);
+      }
+    });
+
+    if (matches.length && resultsDiv) {
+      resultsDiv.style.display = 'block';
+      matches.slice(0, 8).forEach(function (sec, idx) {
+        var li = document.createElement('li');
+        li.textContent = sec.querySelector('h2,h3,h4')
+          ? sec.querySelector('h2,h3,h4').textContent
+          : (sec.textContent.slice(0, 60) + '...');
+        li.addEventListener('click', function () {
+          sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          resultsDiv.style.display = 'none';
+        });
+        resultsDiv.appendChild(li);
+      });
+    }
+  }
+
+  searchBtn.addEventListener('click', performSearch);
+  searchInput.addEventListener('keypress', function (e) { if (e.key === 'Enter') performSearch(); });
+  document.addEventListener('click', function (e) {
+    if (resultsDiv && !resultsDiv.contains(e.target) && e.target !== searchInput && e.target !== searchBtn)
+      resultsDiv.style.display = 'none';
+  });
+
+  // ─── Quiz Engine ───
+  function buildQuiz(containerId, questions) {
+    var container = document.getElementById(containerId);
+    if (!container) return;
+    var html = '';
+    questions.forEach(function (item, qi) {
+      html += '<div class="quiz-question">' + (qi + 1) + '. ' + item.q + '</div><div class="quiz-options">';
+      item.options.forEach(function (opt, oi) {
+        html += '<label><input type="radio" name="' + containerId + '_' + qi + '" value="' + oi + '"> ' + opt + '</label>';
+      });
+      html += '</div>';
+    });
+    container.innerHTML = html;
+  }
+
+  function checkQuiz(questions, containerId, feedbackId) {
+    var score = 0;
+    questions.forEach(function (item, qi) {
+      var selected = document.querySelector('input[name="' + containerId + '_' + qi + '"]:checked');
+      if (selected && parseInt(selected.value) === item.correct) score++;
+    });
+    var feedback = document.getElementById(feedbackId);
+    if (!feedback) return;
+    var pct = score / questions.length;
+    var msg = 'نتيجتك: ' + score + ' / ' + questions.length + ' ';
+    if (pct === 1) msg += '🏆 ممتاز! أنت فاهم المادة كويس جداً.';
+    else if (pct >= 0.7) msg += '👍 جيد جداً! راجع النقاط اللي غلطت فيها.';
+    else if (pct >= 0.5) msg += '📚 مقبول. محتاج تركز أكتر في المذاكرة.';
+    else msg += '📖 محتاج تراجع الفصل من الأول. متقلقش، لسه فيه وقت.';
+    feedback.textContent = msg;
+  }
+
+  // ─── أسئلة الفصل الأول: أشباه الموصلات ───
+  var q1 = [
+    { q: 'أشباه الموصلات تنتمي إلى أي مجموعة في الجدول الدوري؟', options: ['المجموعة الثانية', 'المجموعة الرابعة (IVA)', 'المجموعة السادسة', 'المجموعة الأولى'], correct: 1 },
+    { q: 'ما أهم مثالين لأشباه الموصلات؟', options: ['النحاس والحديد', 'السيليكون والجرمانيوم', 'الألومنيوم والزنك', 'الكربون والأكسجين'], correct: 1 },
+    { q: 'ما تأثير زيادة درجة الحرارة على موصلية أشباه الموصلات؟', options: ['تقل الموصلية', 'لا تتغير', 'تزداد الموصلية', 'تصبح عازلاً'], correct: 2 },
+    { q: 'في شبه الموصل نوع N، ما هي حاملات الأغلبية؟', options: ['الثقوب', 'البروتونات', 'الإلكترونات', 'النيوترونات'], correct: 2 },
+    { q: 'تسمى الذرة المضافة في شبه الموصل نوع N؟', options: ['ذرة قابلة (Acceptor)', 'ذرة مانحة (Donor)', 'ذرة حيادية', 'ذرة عاكسة'], correct: 1 },
+    { q: 'في شبه الموصل نوع P، من أي مجموعة تكون ذرة الإشابة؟', options: ['المجموعة الخامسة', 'المجموعة الثالثة', 'المجموعة السادسة', 'المجموعة الثانية'], correct: 1 },
+    { q: 'في شبه الموصل النقي، ما العلاقة بين الإلكترونات والثقوب؟', options: ['الإلكترونات أكثر', 'الثقوب أكثر', 'متساوية دائماً', 'لا توجد علاقة'], correct: 2 },
+    { q: 'ما معامل درجة الحرارة لأشباه الموصلات؟', options: ['موجب', 'سالب', 'صفر', 'يتغير'], correct: 1 },
+  ];
+  buildQuiz('quizCh1', q1);
+  document.getElementById('checkCh1').addEventListener('click', function () { checkQuiz(q1, 'quizCh1', 'quizCh1Feedback'); });
+
+  // ─── أسئلة الفصل الثاني: الديود ───
+  var q2 = [
+    { q: 'الديود هو وصلة بين؟', options: ['N-N', 'P-P', 'P-N', 'N-P-N'], correct: 2 },
+    { q: 'ما جهد الانتشار (الحاجز) للسيليكون؟', options: ['0.3 V', '0.7 V', '1.0 V', '0.5 V'], correct: 1 },
+    { q: 'في التحيز الأمامي، يُوصَّل القطب الموجب للبطارية بـ؟', options: ['طرف N', 'طرف P', 'القاعدة', 'لا يهم'], correct: 1 },
+    { q: 'ما كفاءة مقوم الموجة الكاملة؟', options: ['40.6%', '50%', '81.2%', '100%'], correct: 2 },
+    { q: 'معادلة الجهد المستمر لمقوم نصف الموجة؟', options: ['Vdc = 0.636 Vm', 'Vdc = 0.318 Vm', 'Vdc = Vm', 'Vdc = Vm/2'], correct: 1 },
+    { q: 'ديود الزينر يُستخدم في؟', options: ['تضخيم الإشارات', 'تثبيت الجهد', 'تقويم التيار', 'التبديل فقط'], correct: 1 },
+    { q: 'ما عدد الديودات في مقوم الموجة الكاملة (جسر Graetz)؟', options: ['1', '2', '3', '4'], correct: 3 },
+    { q: 'في التحيز العكسي، ماذا يحدث لطبقة الاستنزاف؟', options: ['تضيق وتختفي', 'تتسع أكثر', 'لا تتغير', 'تختفي تماماً'], correct: 1 },
+  ];
+  buildQuiz('quizCh2', q2);
+  document.getElementById('checkCh2').addEventListener('click', function () { checkQuiz(q2, 'quizCh2', 'quizCh2Feedback'); });
+
+  // ─── أسئلة الفصل الثالث: الترانزستور ───
+  var q3 = [
+    { q: 'من اخترع الترانزستور وفي أي عام؟', options: ['إديسون 1920', 'شوكلي وباردين وبراتين 1948', 'فاراداي 1831', 'ماكسويل 1865'], correct: 1 },
+    { q: 'قانون تيارات الترانزستور؟', options: ['IC = IB + IE', 'IE = IB + IC', 'IB = IC + IE', 'IC = IE - IB'], correct: 1 },
+    { q: 'ما قيمة معامل β النموذجية؟', options: ['أصغر من 1', 'بين 1 و5', 'بين 20 و500', 'أكبر من 1000'], correct: 2 },
+    { q: 'أي توصيلات الترانزستور يعكس طور الإشارة بـ 180°؟', options: ['القاعدة المشتركة CB', 'الجامع المشترك CC', 'الباعث المشترك CE', 'كلها'], correct: 2 },
+    { q: 'في أي منطقة يعمل الترانزستور كمضخم؟', options: ['منطقة القطع', 'منطقة الإشباع', 'منطقة النشاط', 'منطقة الانهيار'], correct: 2 },
+    { q: 'ما وظيفة القاعدة في الترانزستور؟', options: ['تبعث الحاملات', 'تتحكم في التيار', 'تجمع الحاملات', 'تولد الطاقة'], correct: 1 },
+    { q: 'الطبقة الأرق في الترانزستور هي؟', options: ['الباعث', 'الجامع', 'القاعدة', 'كلها متساوية'], correct: 2 },
+    { q: 'NPN أكثر شيوعاً لأنه؟', options: ['أرخص سعراً', 'حاملاته إلكترونات (أسرع استجابة)', 'أكبر حجماً', 'أكثر أماناً'], correct: 1 },
+  ];
+  buildQuiz('quizCh3', q3);
+  document.getElementById('checkCh3').addEventListener('click', function () { checkQuiz(q3, 'quizCh3', 'quizCh3Feedback'); });
+
+  // ─── أسئلة الفصل الرابع: البوابات المنطقية ───
+  var q4 = [
+    { q: 'خرج بوابة AND يساوي 1 عندما؟', options: ['أي مدخل = 1', 'كل المداخل = 1', 'كل المداخل = 0', 'نصف المداخل = 1'], correct: 1 },
+    { q: 'ما التعبير البولياني لبوابة OR؟', options: ['Y = A·B', 'Y = A+B', 'Y = Ā', 'Y = A⊕B'], correct: 1 },
+    { q: 'بوابة XOR تعطي 1 عندما؟', options: ['المداخل متساوية', 'المداخل مختلفة', 'كل المداخل صفر', 'كل المداخل واحد'], correct: 1 },
+    { q: 'أي بوابة يكفي وحدها لبناء أي دائرة منطقية (Universal)?', options: ['AND فقط', 'OR فقط', 'NAND أو NOR', 'NOT فقط'], correct: 2 },
+    { q: 'وفق قانون مورجان: NOT(A·B) = ؟', options: ['Ā·B̄', 'Ā+B̄', 'A+B', 'A·B'], correct: 1 },
+    { q: 'ما ناتج: A · Ā = ؟', options: ['A', '1', '0', 'Ā'], correct: 2 },
+    { q: 'ما ناتج: A + 1 = ؟', options: ['A', '0', '1', 'Ā'], correct: 2 },
+    { q: 'بوابة NOR هي عكس؟', options: ['AND', 'NOT', 'OR', 'XOR'], correct: 2 },
+  ];
+  buildQuiz('quizCh4', q4);
+  document.getElementById('checkCh4').addEventListener('click', function () { checkQuiz(q4, 'quizCh4', 'quizCh4Feedback'); });
+
+  // ─── أسئلة الفصل الخامس: الليزر ───
+  var q5 = [
+    { q: 'LASER اختصار لـ؟', options: ['Light Absorption by Stimulated Electron Release', 'Light Amplification by Stimulated Emission of Radiation', 'Laser Amplified Signal Emitter Receiver', 'Light And Stimulated Electro Radiation'], correct: 1 },
+    { q: 'من اخترع الليزر ومتى؟', options: ['أينشتاين 1920', 'ثيودور ميمان 1960', 'ماكس بلانك 1900', 'ديراك 1950'], correct: 1 },
+    { q: 'ما الفرق الأساسي بين الانبعاث التلقائي والمحفَّز؟', options: ['لا فرق بينهما', 'المحفَّز يُنتج فوتونات متماسكة ومتوازية', 'التلقائي أقوى', 'المحفَّز عشوائي الاتجاه'], correct: 1 },
+    { q: 'ما الشرط الأساسي لتشغيل الليزر؟', options: ['درجة حرارة عالية', 'انعكاس الإسكان (Population Inversion)', 'ضغط منخفض', 'طاقة منخفضة'], correct: 1 },
+    { q: 'طول موجة ليزر الهيليوم-نيون هو؟', options: ['400 nm (بنفسجي)', '532 nm (أخضر)', '632.8 nm (أحمر)', '1064 nm (تحت الأحمر)'], correct: 2 },
+    { q: 'ما نوع الضخ المستخدم في ليزر He-Ne؟', options: ['ضخ ضوئي', 'ضخ كيميائي', 'ضخ كهربائي (تفريغ)', 'ضخ حراري'], correct: 2 },
+    { q: 'أي من الخصائص التالية لا تنطبق على ضوء الليزر؟', options: ['التماسك', 'أحادية اللون', 'التوجيه', 'الانتشار في كل الاتجاهات'], correct: 3 },
+    { q: 'أي من التطبيقات التالية يستخدم الليزر؟', options: ['الراديو', 'جراحة العيون', 'المحركات الحرارية', 'أجهزة التبريد التقليدية'], correct: 1 },
+  ];
+  buildQuiz('quizCh5', q5);
+  document.getElementById('checkCh5').addEventListener('click', function () { checkQuiz(q5, 'quizCh5', 'quizCh5Feedback'); });
+
+  // ─── الاختبار الشامل ───
+  var qFinal = [
+    { q: 'أشباه الموصلات تنتمي للمجموعة؟', options: ['IIA', 'IVA', 'VIA', 'IA'], correct: 1 },
+    { q: 'في النوع P، حاملات الأغلبية هي؟', options: ['إلكترونات', 'ثقوب', 'بروتونات', 'نيوترونات'], correct: 1 },
+    { q: 'الديود يسمح بمرور التيار في؟', options: ['الاتجاهين', 'اتجاه واحد فقط', 'لا يسمح', 'حسب الجهد فقط'], correct: 1 },
+    { q: 'جهد الحاجز للجرمانيوم يساوي تقريباً؟', options: ['0.7 V', '0.3 V', '1.2 V', '0.5 V'], correct: 1 },
+    { q: 'كفاءة مقوم نصف الموجة؟', options: ['81.2%', '100%', '40.6%', '50%'], correct: 2 },
+    { q: 'الترانزستور اخترع عام؟', options: ['1920', '1948', '1960', '1985'], correct: 1 },
+    { q: 'قانون IE = ?', options: ['IC - IB', 'IC + IB', 'IB - IC', 'IC × IB'], correct: 1 },
+    { q: 'توصيل الباعث المشترك (CE) يعطي مكسب تيار يساوي؟', options: ['α', 'β', '1', 'β+1'], correct: 1 },
+    { q: 'خرج بوابة AND عندما A=1, B=0 يساوي؟', options: ['0', '1', 'غير محدد', 'A'], correct: 0 },
+    { q: 'خرج بوابة OR عندما A=0, B=0 يساوي؟', options: ['1', '0', 'غير محدد', 'A'], correct: 1 },
+    { q: 'قانون مورجان يقول: NOT(A+B) = ؟', options: ['Ā+B̄', 'A·B', 'Ā·B̄', 'A+B'], correct: 2 },
+    { q: 'بوابة XOR تعطي 0 عندما؟', options: ['A=0, B=1', 'A=1, B=0', 'A=1, B=1', 'A=0, B=0 فقط'], correct: 2 },
+    { q: 'LASER اختصار لـ Light Amplification by Stimulated Emission of؟', options: ['Rays', 'Radiation', 'Radio', 'Reaction'], correct: 1 },
+    { q: 'الانبعاث المحفَّز يُنتج فوتونات؟', options: ['عشوائية الاتجاه', 'متماسكة ومتوازية', 'أضعف من الأصلية', 'ذات أطوال موجية مختلفة'], correct: 1 },
+    { q: 'انعكاس الإسكان يعني؟', options: ['ذرات أقل في المستوى الأعلى', 'ذرات أكثر في المستوى الأعلى من الأدنى', 'تساوي الذرات في المستويين', 'لا ذرات في المستوى الأعلى'], correct: 1 },
+    { q: 'طول موجة ليزر He-Ne هو؟', options: ['400 nm', '532 nm', '632.8 nm', '780 nm'], correct: 2 },
+    { q: 'في منطقة القطع، الترانزستور يعمل كـ؟', options: ['مضخم', 'مفتاح مغلق', 'مفتاح مفتوح', 'مقاومة'], correct: 2 },
+    { q: 'الطبقة المستنزفة تتسع في؟', options: ['التحيز الأمامي', 'التحيز العكسي', 'عدم التحيز فقط', 'كلها'], correct: 1 },
+    { q: 'أيهم يُعدّ Universal Gate؟', options: ['AND', 'OR', 'NAND', 'XOR'], correct: 2 },
+    { q: 'ديود الزينر يُوصَّل في الدائرة في؟', options: ['التحيز الأمامي دائماً', 'التحيز العكسي دائماً', 'كلاهما', 'لا فرق'], correct: 1 },
+  ];
+  buildQuiz('quizFinal', qFinal);
+  document.getElementById('checkFinal').addEventListener('click', function () { checkQuiz(qFinal, 'quizFinal', 'quizFinalFeedback'); });
+
+})();
+</script>
+
+</body>
+</html>
